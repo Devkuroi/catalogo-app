@@ -13,3 +13,6 @@ tests/junit.xml
 *.sln
 .DS_Store
 Thumbs.db
+
+node_modules/
+.env

@@ -1,0 +1,33 @@
+{
+  "name": "catalogo-app",
+  "version": "1.0.0",
+  "description": "Aplicación web desarrollada con arquitectura **Modelo-Vista-Controlador (MVC)**, validación con persistencia, autocompletado inteligente de ubicaciones internacionales y pipeline de Integración Continua con **Git** y **Jenkins**.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/run_tests.js",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Devkuroi/catalogo-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Devkuroi/catalogo-app/issues"
+  },
+  "homepage": "https://github.com/Devkuroi/catalogo-app#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.26.0"
+  }
+}
