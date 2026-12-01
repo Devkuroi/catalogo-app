@@ -1,0 +1,43 @@
+name: Informe DORA
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'   # cada lunes 12:00 UTC (7:00 a. m. en Colombia)
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Días a analizar'
+        default: '30'
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+jobs:
+  dora:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generar informe DORA
+        run: node scripts/dora.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DORA_DAYS: ${{ inputs.days || '30' }}
+          DORA_BRANCH: main
+          DORA_WORKFLOW: ci.yml
+
+      - name: Guardar informe como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-dora
+          path: informe-dora.md
