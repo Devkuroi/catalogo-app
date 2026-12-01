@@ -8,6 +8,8 @@ module.exports = mysql.createPool({
   database: db.nombre,
   charset: db.charset,
   dateStrings: true,
+  // Solo se activa en Docker (red privada entre contenedores)
+  allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === 'true',
   waitForConnections: true,
   connectionLimit: 10,
 });

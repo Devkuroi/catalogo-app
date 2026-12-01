@@ -1,0 +1,8 @@
+node_modules
+.git
+.github
+.env
+.vscode
+*.zip
+*.tar.gz
+tests/junit.xml

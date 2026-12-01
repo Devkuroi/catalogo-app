@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root_clave
+      MYSQL_DATABASE: catalogo_db
+      MYSQL_USER: catalogo
+      MYSQL_PASSWORD: catalogo_clave
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_clave"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: catalogo
+      DB_PASSWORD: catalogo_clave
+      DB_NAME: catalogo_db
+      SESSION_SECRET: clave_docker_clase
+      PORT: 3000
+      DB_ALLOW_PUBLIC_KEY: "true"
+    ports:
+      - "3000:3000"
+
+volumes:
+  db_data:
