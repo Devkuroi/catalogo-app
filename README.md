@@ -4,7 +4,7 @@ Aplicación web desarrollada con arquitectura **Modelo-Vista-Controlador (MVC)**
 
 > El proyecto se migró desde PHP a Node.js conservando la misma estructura (`app/`, `assets/`, `sql/`, `tests/`), las mismas rutas (`/?r=<ruta>`) y la misma base de datos MySQL.
 
-**Tecnologías:** Express, mysql2, express-session, bcryptjs, EJS, dotenv, Bootstrap 5.
+**Tecnologías:** Express, mysql8, express-session, bcryptjs, EJS, dotenv, Bootstrap 5.
 
 ---
 
